@@ -1,4 +1,4 @@
-import type { ReactElement, SVGProps } from 'react';
+import { type ReactElement, type SVGProps } from 'react';
 
 export function GitHubIcon(props: SVGProps<SVGSVGElement>): ReactElement {
   return (

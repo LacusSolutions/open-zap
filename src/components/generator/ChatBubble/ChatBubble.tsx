@@ -9,13 +9,18 @@ interface ChatBubbleProps {
 }
 
 function formatLinks(text: string): ReactElement[] {
-  const parts = text.split(/(\bhttps?:\/\/\S+|\bwww\.\S+)/g);
+  const parts = text.split(/(\bhttps?:\/\/\S+|\bwww\.\S+)/);
+  let cursor = 0;
 
-  return parts.map((part, i) => {
+  return parts.map((part) => {
+    const key = `${cursor}:${part}`;
+
+    cursor += part.length;
+
     if (/^https?:\/\//.test(part) || /^www\./.test(part)) {
       return (
         <a
-          key={i}
+          key={key}
           href={part.startsWith('http') ? part : `https://${part}`}
           target="_blank"
           rel="noreferrer noopener"
@@ -26,7 +31,7 @@ function formatLinks(text: string): ReactElement[] {
       );
     }
 
-    return <span key={i}>{part}</span>;
+    return <span key={key}>{part}</span>;
   });
 }
 

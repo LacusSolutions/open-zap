@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
-import type { FormValues } from '@/lib/schema';
+import { type FormValues } from '@/lib/schema';
 import { MAX_MESSAGE_LENGTH } from '@/lib/whatsapp';
 
 export function MessageField(): ReactElement {

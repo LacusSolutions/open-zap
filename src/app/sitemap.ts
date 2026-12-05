@@ -1,4 +1,4 @@
-import type { MetadataRoute } from 'next';
+import { type MetadataRoute } from 'next';
 
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/config';
 

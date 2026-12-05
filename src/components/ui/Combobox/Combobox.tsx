@@ -26,7 +26,7 @@ export interface ComboboxProps<T extends string = string> {
   disabled?: boolean;
   emptyLabel?: string;
   id?: string;
-  items: ComboboxItem<T>[];
+  items: Array<ComboboxItem<T>>;
   onValueChange: (value: T) => void;
   placeholder?: string;
   searchPlaceholder?: string;
@@ -67,8 +67,8 @@ export function Combobox<T extends string = string>({
     'aria-label': ariaLabel,
     disabled,
     id,
-    role: 'combobox' as const,
-    type: 'button' as const,
+    'role': 'combobox' as const,
+    'type': 'button' as const,
   };
 
   return (
@@ -142,7 +142,9 @@ export function Combobox<T extends string = string>({
             filter={(itemValue, search, keywords) => {
               const haystack = [itemValue, ...(keywords ?? [])].join(' ').toLowerCase();
               const needle = search.trim().toLowerCase();
+
               if (needle.length === 0) return 1;
+
               return haystack.includes(needle) ? 1 : 0;
             }}
           >

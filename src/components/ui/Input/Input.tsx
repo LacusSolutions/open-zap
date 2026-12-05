@@ -1,18 +1,15 @@
-import { forwardRef, type InputHTMLAttributes, type ReactElement } from 'react';
+import { type InputHTMLAttributes, type ReactElement, type Ref } from 'react';
 
 import { cn } from '@/lib/utils';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean;
+  ref?: Ref<HTMLInputElement>;
 }
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { className, invalid, ...props },
-  ref,
-): ReactElement {
+export function Input({ className, invalid, ...props }: InputProps): ReactElement {
   return (
     <input
-      ref={ref}
       aria-invalid={invalid || undefined}
       className={cn(
         'focus-ring w-full rounded-lg border bg-[var(--color-surface)] px-3.5 py-2 text-sm',
@@ -25,4 +22,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       {...props}
     />
   );
-});
+}

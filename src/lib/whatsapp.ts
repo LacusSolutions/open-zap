@@ -83,7 +83,7 @@ function resolveUtm(utm: undefined | UtmParams): Record<string, string | undefin
   if (!utm) return {};
 
   return Object.fromEntries(
-    (Object.keys(UTM_KEY_MAP) as (keyof UtmParams)[])
+    (Object.keys(UTM_KEY_MAP) as Array<keyof UtmParams>)
       .filter((k) => typeof utm[k] === 'string' && utm[k] !== '')
       .map((k) => [UTM_KEY_MAP[k], encodeURIComponent(utm[k] as string)]),
   );
@@ -141,8 +141,8 @@ export function buildWhatsAppUrl(input: WhatsAppLinkInput): string {
     }
     default: {
       const _exhaustive: never = variant;
-      void _exhaustive;
-      throw new Error(`Unknown WhatsApp link variant: ${String(variant)}`);
+
+      throw new Error(`Unknown WhatsApp link variant: ${String(_exhaustive)}`);
     }
   }
 }

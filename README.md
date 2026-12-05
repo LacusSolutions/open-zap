@@ -70,7 +70,7 @@ Write commit messages in the [Conventional Commits](https://www.conventionalcomm
 
 ## Project structure
 
-```
+```text
 src/
   app/                   Next.js 16 App Router routes
     [locale]/            Localized shell (layout, page, not-found, opengraph-image)

@@ -36,6 +36,7 @@ describe('buildWhatsAppUrl — wa variant', () => {
       phone: '+1 555-123-4567',
       text: 'Hello, world!\nNice to meet you.',
     });
+
     expect(url).toBe('https://wa.me/15551234567?text=Hello%2C%20world!%0ANice%20to%20meet%20you.');
   });
 
@@ -58,6 +59,7 @@ describe('buildWhatsAppUrl — api variant', () => {
         campaign: 'summer sale',
       },
     });
+
     expect(url).toBe(
       'https://api.whatsapp.com/send?phone=15551234567&text=Hi&utm_source=instagram&utm_medium=bio&utm_campaign=summer%20sale',
     );
@@ -65,6 +67,7 @@ describe('buildWhatsAppUrl — api variant', () => {
 
   it('works without phone when sharing via api variant', () => {
     const url = buildWhatsAppUrl({ variant: 'api', text: 'Hey' });
+
     expect(url).toBe('https://api.whatsapp.com/send?text=Hey');
   });
 });

@@ -17,7 +17,7 @@ export function LocaleSwitcher(): ReactElement {
   const params = useParams();
   const [isPending, startTransition] = useTransition();
 
-  const items = useMemo<ComboboxItem<Locale>[]>(
+  const items = useMemo<Array<ComboboxItem<Locale>>>(
     () =>
       LOCALES.map((locale) => ({
         value: locale,

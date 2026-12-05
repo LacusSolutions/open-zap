@@ -1,11 +1,11 @@
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import type { Metadata } from 'next';
+import { type Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { DEFAULT_LOCALE, isSupportedLocale, type Locale, LOCALES } from '@/i18n/config';
@@ -24,7 +24,7 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-export function generateStaticParams(): { locale: Locale }[] {
+export function generateStaticParams(): Array<{ locale: Locale }> {
   return LOCALES.map((locale) => ({ locale }));
 }
 

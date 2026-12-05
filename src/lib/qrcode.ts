@@ -102,6 +102,7 @@ export async function downloadPng(
   const dataUrl = await toPngDataUrl(text, opts);
   const response = await fetch(dataUrl);
   const blob = await response.blob();
+
   downloadBlob(blob, filename);
 }
 
@@ -112,5 +113,6 @@ export async function downloadSvg(
 ): Promise<void> {
   const svg = await toSvgString(text, opts);
   const blob = new Blob([svg], { type: 'image/svg+xml' });
+
   downloadBlob(blob, filename);
 }
