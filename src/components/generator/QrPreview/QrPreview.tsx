@@ -31,6 +31,7 @@ export function QrPreview({ url, onDownload }: QrPreviewProps): ReactElement {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+
     if (!canvas) return;
 
     drawToCanvas(canvas, url || ' ', {

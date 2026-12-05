@@ -37,7 +37,7 @@ OpenZap is a small SSR single-page app that turns a phone number and a prefilled
 
 ## Getting started
 
-Requires Node ≥ 20 or Bun ≥ 1.3.
+Requires Node ≥ 26.13 or Bun ≥ 1.4.
 
 ```bash
 bun install
@@ -70,7 +70,7 @@ Write commit messages in the [Conventional Commits](https://www.conventionalcomm
 
 ## Project structure
 
-```
+```text
 src/
   app/                   Next.js 16 App Router routes
     [locale]/            Localized shell (layout, page, not-found, opengraph-image)

@@ -2,7 +2,7 @@
 
 import { ExternalLink } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 
 import { ChatBubble } from '@/components/generator/ChatBubble';
 import { CopyButton } from '@/components/generator/CopyButton';
@@ -53,6 +53,7 @@ export function PreviewPanel({
               disabled={!openable}
               onClick={() => {
                 if (!openable) return;
+
                 onOpen?.();
                 window.open(url, '_blank', 'noopener,noreferrer');
               }}

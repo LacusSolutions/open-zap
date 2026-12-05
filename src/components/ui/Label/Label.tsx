@@ -1,4 +1,4 @@
-import type { LabelHTMLAttributes, ReactElement } from 'react';
+import { type LabelHTMLAttributes, type ReactElement } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -7,8 +7,8 @@ export type LabelProps = {
 } & (
   | { required: true; requiredAnnouncement: string }
   | { required?: false; requiredAnnouncement?: never }
-) &
-  LabelHTMLAttributes<HTMLLabelElement>;
+)
+  & LabelHTMLAttributes<HTMLLabelElement>;
 
 type LabelImplProps = {
   htmlFor: string;

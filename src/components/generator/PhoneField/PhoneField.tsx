@@ -14,7 +14,7 @@ import {
   isValidFor,
   localizedCountryName,
 } from '@/lib/phone';
-import type { FormValues } from '@/lib/schema';
+import { type FormValues } from '@/lib/schema';
 
 interface PhoneFieldProps {
   required?: boolean;

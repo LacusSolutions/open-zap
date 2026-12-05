@@ -11,6 +11,7 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }): Promise<ReactElement> {
   const { locale } = await params;
+
   setRequestLocale(locale);
 
   const t = await getTranslations('hero');

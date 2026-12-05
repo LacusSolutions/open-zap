@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import type { FormValues } from '@/lib/schema';
+import { type FormValues } from '@/lib/schema';
 import { sanitizeShortCode } from '@/lib/whatsapp';
 
 export function BusinessShortCodeField(): ReactElement {

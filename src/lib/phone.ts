@@ -69,6 +69,7 @@ export function phoneToWhatsAppDigits(raw: string | undefined, country: CountryC
   if (!raw) return '';
 
   const parsed = parsePhoneNumberFromString(raw, country);
+
   if (parsed?.isValid()) {
     return parsed.number.replace(/^\+/, '');
   }
@@ -85,6 +86,7 @@ export function phoneToWhatsAppDigits(raw: string | undefined, country: CountryC
   }
 
   const intlParsed = parsePhoneNumberFromString(`+${digits}`);
+
   if (intlParsed?.isValid()) return intlParsed.number.replace(/^\+/, '');
 
   if (digits.startsWith(callingCode) && digits.length > callingCode.length) {

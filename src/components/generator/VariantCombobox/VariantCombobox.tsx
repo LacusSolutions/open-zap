@@ -35,7 +35,7 @@ export function VariantCombobox({ value, onChange, id }: VariantComboboxProps): 
   const tVariants = useTranslations('variants');
   const tCombobox = useTranslations('variants.combobox');
 
-  const items = useMemo<ComboboxItem<LinkVariant>[]>(
+  const items = useMemo<Array<ComboboxItem<LinkVariant>>>(
     () =>
       LINK_VARIANTS.map((variant) => ({
         value: variant,

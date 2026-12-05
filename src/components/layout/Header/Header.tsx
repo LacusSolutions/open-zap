@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 
 import { FeedbackDialog } from '@/components/feedback/FeedbackDialog';
 import { GitHubIcon } from '@/components/layout/icons/GitHubIcon';

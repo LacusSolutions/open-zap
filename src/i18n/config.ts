@@ -11,13 +11,13 @@ export function isSupportedLocale(candidate: unknown): candidate is Locale {
 }
 
 export const LOCALE_LABELS: Record<Locale, { english: string; flag: string; native: string }> = {
-  en: { native: 'English', english: 'English', flag: 'gb' },
+  'en': { native: 'English', english: 'English', flag: 'gb' },
   'pt-BR': {
     native: 'Português (Brasil)',
     english: 'Portuguese (Brazil)',
     flag: 'br',
   },
-  es: { native: 'Español', english: 'Spanish', flag: 'es' },
+  'es': { native: 'Español', english: 'Spanish', flag: 'es' },
 };
 
 export const routing = defineRouting({

@@ -2,16 +2,16 @@
 
 import { ChevronDown, Tags } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import type { FormValues } from '@/lib/schema';
+import { type FormValues } from '@/lib/schema';
 import { cn } from '@/lib/utils';
 
 type UtmKey = 'campaign' | 'content' | 'medium' | 'source' | 'term';
-const FIELDS: { key: UtmKey; placeholderKey?: string }[] = [
+const FIELDS: Array<{ key: UtmKey; placeholderKey?: string }> = [
   { key: 'source', placeholderKey: 'sourcePlaceholder' },
   { key: 'medium', placeholderKey: 'mediumPlaceholder' },
   { key: 'campaign', placeholderKey: 'campaignPlaceholder' },

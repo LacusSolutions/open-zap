@@ -70,6 +70,7 @@ export function GeneratorForm({ onChange }: GeneratorFormProps): ReactElement {
   // Keep the latest onChange in a ref so a parent re-render that produces a
   // new callback identity does not re-fire the effect.
   const onChangeRef = useRef(onChange);
+
   useEffect(() => {
     onChangeRef.current = onChange;
   }, [onChange]);
@@ -87,6 +88,7 @@ export function GeneratorForm({ onChange }: GeneratorFormProps): ReactElement {
       text: variantSupportsText(v) ? debouncedValues.text : undefined,
       utm: variantSupportsUtm(v) && debouncedValues.showUtm ? debouncedValues.utm : undefined,
     });
+
     onChangeRef.current(url, debouncedValues);
   }, [debouncedValues]);
 
@@ -95,6 +97,7 @@ export function GeneratorForm({ onChange }: GeneratorFormProps): ReactElement {
     const url = `${window.location.origin}${window.location.pathname}${
       params.toString() ? `?${params.toString()}` : ''
     }`;
+
     await navigator.clipboard.writeText(url);
     setShared(true);
     window.setTimeout(() => setShared(false), 2000);

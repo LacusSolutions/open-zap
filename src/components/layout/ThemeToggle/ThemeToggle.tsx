@@ -50,7 +50,7 @@ export function ThemeToggle(): ReactElement {
         : MODE_ICONS.light
     : MODE_ICONS.system;
 
-  const items = useMemo<ComboboxItem<Mode>[]>(
+  const items = useMemo<Array<ComboboxItem<Mode>>>(
     () =>
       MODES.map((mode) => ({
         value: mode,

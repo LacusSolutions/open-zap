@@ -1,16 +1,14 @@
-import { forwardRef, type ReactElement, type SelectHTMLAttributes } from 'react';
+import { type ReactElement, type Ref, type SelectHTMLAttributes } from 'react';
 
 import { cn } from '@/lib/utils';
 
-export type SelectProps = SelectHTMLAttributes<HTMLSelectElement>;
+export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  ref?: Ref<HTMLSelectElement>;
+}
 
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { className, children, ...props },
-  ref,
-): ReactElement {
+export function Select({ className, children, ...props }: SelectProps): ReactElement {
   return (
     <select
-      ref={ref}
       className={cn(
         'focus-ring w-full rounded-lg border bg-[var(--color-surface)] px-3 py-2 text-sm',
         'border-[var(--color-border)] text-[var(--color-text)]',
@@ -22,4 +20,4 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       {children}
     </select>
   );
-});
+}

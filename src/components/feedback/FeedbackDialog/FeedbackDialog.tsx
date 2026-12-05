@@ -25,6 +25,7 @@ export function FeedbackDialog(): ReactElement {
     function onKey(e: KeyboardEvent): void {
       if (e.key === 'Escape') setOpen(false);
     }
+
     if (open) {
       document.addEventListener('keydown', onKey);
       document.body.style.overflow = 'hidden';
@@ -39,6 +40,7 @@ export function FeedbackDialog(): ReactElement {
 
   const submit = useCallback(async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
+
     const form = e.currentTarget;
     const formData = new FormData(form);
 
@@ -57,13 +59,16 @@ export function FeedbackDialog(): ReactElement {
     }
 
     setStatus('submitting');
+
     try {
       const res = await fetch(FORMSPREE_URL, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: formData,
       });
+
       if (!res.ok) throw new Error(String(res.status));
+
       setStatus('success');
       track('feedback_submitted', { mode: 'formspree' });
       form.reset();
