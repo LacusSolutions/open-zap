@@ -6,7 +6,6 @@ import { type ReactElement, useCallback, useState } from 'react';
 import { GeneratorForm } from '@/components/generator/GeneratorForm';
 import { PreviewPanel } from '@/components/generator/PreviewPanel';
 import { type FormValues } from '@/lib/schema';
-import { type LinkVariant, variantRequiresPhone, variantRequiresShortCode } from '@/lib/whatsapp';
 
 export function GeneratorShell(): ReactElement {
   const [url, setUrl] = useState<string>('https://wa.me');
@@ -26,13 +25,7 @@ export function GeneratorShell(): ReactElement {
     [lastVariant],
   );
 
-  const variant = (values?.variant ?? 'wa') as LinkVariant;
-  const phoneFilled = !!values?.phone?.trim();
-  const shortCodeFilled = !!values?.shortCode?.trim();
-  const showPanel =
-    !!values
-    && (!variantRequiresPhone(variant) || phoneFilled)
-    && (!variantRequiresShortCode(variant) || shortCodeFilled);
+  const showPanel = !!values && !!url;
 
   return (
     <div className="flex flex-col gap-6 lg:gap-8">

@@ -2,21 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
   buildWhatsAppUrl,
-  normalizePhone,
   sanitizeShortCode,
   variantRequiresPhone,
   variantSupportsText,
   variantSupportsUtm,
 } from './whatsapp';
-
-describe('normalizePhone', () => {
-  it('strips non-digits and leading zeros', () => {
-    expect(normalizePhone('+55 (11) 91234-5678')).toBe('5511912345678');
-    expect(normalizePhone('0044 7911 123456')).toBe('447911123456');
-    expect(normalizePhone(undefined)).toBe('');
-    expect(normalizePhone('')).toBe('');
-  });
-});
 
 describe('sanitizeShortCode', () => {
   it('keeps only alphanumerics, uppercased', () => {
@@ -26,8 +16,9 @@ describe('sanitizeShortCode', () => {
 });
 
 describe('buildWhatsAppUrl — wa variant', () => {
-  it('builds bare wa.me when no phone and no text', () => {
-    expect(buildWhatsAppUrl({ variant: 'wa' })).toBe('https://wa.me');
+  it('returns an empty URL while the phone is incomplete', () => {
+    expect(buildWhatsAppUrl({ variant: 'wa' })).toBe('');
+    expect(buildWhatsAppUrl({ variant: 'wa', phone: '5511' })).toBe('');
   });
 
   it('includes phone and encoded text', () => {
@@ -65,10 +56,24 @@ describe('buildWhatsAppUrl — api variant', () => {
     );
   });
 
-  it('works without phone when sharing via api variant', () => {
-    const url = buildWhatsAppUrl({ variant: 'api', text: 'Hey' });
+  it('serializes UTMs in the open-zap order and skips blank values', () => {
+    const url = buildWhatsAppUrl({
+      variant: 'api',
+      phone: '15551234567',
+      utm: {
+        content: 'banner',
+        source: 'newsletter',
+        term: 'shoes',
+      },
+    });
 
-    expect(url).toBe('https://api.whatsapp.com/send?text=Hey');
+    expect(url).toBe(
+      'https://api.whatsapp.com/send?phone=15551234567&utm_source=newsletter&utm_term=shoes&utm_content=banner',
+    );
+  });
+
+  it('returns an empty URL without a valid phone', () => {
+    expect(buildWhatsAppUrl({ variant: 'api', text: 'Hey' })).toBe('');
   });
 });
 
@@ -98,14 +103,20 @@ describe('buildWhatsAppUrl — call variant', () => {
       'https://wa.me/call/15551234567',
     );
   });
-  it('falls back to /call when phone missing', () => {
-    expect(buildWhatsAppUrl({ variant: 'call' })).toBe('https://wa.me/call');
+
+  it('returns an empty URL when phone is missing', () => {
+    expect(buildWhatsAppUrl({ variant: 'call' })).toBe('');
   });
 });
 
 describe('buildWhatsAppUrl — share variant', () => {
   it('omits the phone entirely and keeps text', () => {
     expect(buildWhatsAppUrl({ variant: 'share', text: 'hi' })).toBe('https://wa.me/?text=hi');
+  });
+
+  it('returns an empty URL when text is blank', () => {
+    expect(buildWhatsAppUrl({ variant: 'share' })).toBe('');
+    expect(buildWhatsAppUrl({ variant: 'share', text: '   ' })).toBe('');
   });
 });
 
@@ -115,8 +126,16 @@ describe('buildWhatsAppUrl — shortCode variant', () => {
       'https://wa.me/message/ABC123',
     );
   });
-  it('returns base path when no code', () => {
-    expect(buildWhatsAppUrl({ variant: 'shortCode' })).toBe('https://wa.me/message/');
+
+  it('returns an empty URL when no code is given', () => {
+    expect(buildWhatsAppUrl({ variant: 'shortCode' })).toBe('');
+  });
+});
+
+describe('buildWhatsAppUrl — invalid input', () => {
+  it('returns an empty URL instead of throwing', () => {
+    expect(buildWhatsAppUrl({ variant: 'wa', phone: 'abc' })).toBe('');
+    expect(buildWhatsAppUrl({ variant: 'web', phone: '0123' })).toBe('');
   });
 });
 
