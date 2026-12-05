@@ -37,7 +37,7 @@ OpenZap is a small SSR single-page app that turns a phone number and a prefilled
 
 ## Getting started
 
-Requires Node ≥ 20 or Bun ≥ 1.3.
+Requires Node ≥ 26.13 or Bun ≥ 1.3.
 
 ```bash
 bun install
