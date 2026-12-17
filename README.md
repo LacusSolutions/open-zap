@@ -120,6 +120,6 @@ No server code needs to run long-term — every localized page is pre-rendered a
 
 ## License
 
-MIT — see [LICENSE](./LICENSE) (pending).
+MIT — see [LICENSE](./LICENSE).
 
 > WhatsApp is a trademark of Meta Platforms, Inc. OpenZap is not affiliated with WhatsApp or Meta.
